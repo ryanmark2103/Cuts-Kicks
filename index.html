@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuts and Kicks | Premier Barbershop &amp; Grooming</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" type="image/png" href="Barb.png" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo-wrap">
+        <img src="Barb.png" alt="Cuts and Kicks Logo" class="logo-img" />
+        <span class="logo-text">CUTS <span>&amp;</span> KICKS</span>
+      </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#booking">Book a Chair</a>
+        <a href="#home-call">In-House Call</a>
+        <a href="#location">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="hero-badge"><i class="fa-solid fa-star"></i> Juja · Precision Cuts &amp; Home Calls</p>
+      <h1>Stay Sharp at <span>Cuts and Kicks</span></h1>
+      <p>Book a chair in the lounge or schedule an in-house barber visit—each with its own calendar and database record.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Book a Chair</a>
+        <a href="#home-call" class="btn btn-outline">Request Home Call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form 1: Chair Booking -->
+  <section id="booking" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Book a Chair</h2>
+      <p class="section-subtitle">Saves to <code>chair_bookings</code> and opens WhatsApp.</p>
+
+      <form id="bookingForm" class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="clientName">Full Name</label>
+            <input type="text" id="clientName" placeholder="e.g., Brian Otieno" required />
+          </div>
+          <div class="form-group">
+            <label for="clientPhone">Phone / WhatsApp Number</label>
+            <input type="tel" id="clientPhone" placeholder="e.g., 0712 345 678" required />
+          </div>
+          <div class="form-group">
+            <label for="bookingBarber">Preferred Barber</label>
+            <select id="bookingBarber">
+              <option value="Any Available Barber">Any Available Barber</option>
+              <option value='Marcus "The Blade"'>Marcus "The Blade"</option>
+              <option value="Alex K.">Alex K.</option>
+              <option value="Dennis M.">Dennis M.</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bookingService">Service</label>
+            <select id="bookingService" required>
+              <option value="">-- Choose a service --</option>
+              <option value="Signature Haircut (KSh 500)">Signature Haircut — KSh 500</option>
+              <option value="Beard Trim &amp; Shave (KSh 350)">Beard Trim &amp; Shave — KSh 350</option>
+              <option value="Full Grooming Package (KSh 1,200)">Full Grooming Package — KSh 1,200</option>
+              <option value="Kids Haircut (KSh 300)">Kids Haircut — KSh 300</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calendar-picker">
+          <div class="calendar-header">
+            <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="Previous Month">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 id="calendarMonthLabel">Month Year</h3>
+            <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="Next Month">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="calendar-legend">
+            <span><i class="dot dot-free"></i> Free Date</span>
+            <span><i class="dot dot-selected"></i> Selected</span>
+            <span><i class="dot dot-disabled"></i> Unavailable</span>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+            <span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-days" id="calendarDays"></div>
+        </div>
+
+        <input type="hidden" id="bookingDate" aria-label="Selected chair booking date" required />
+
+        <div class="form-group">
+          <label id="slotsLabel">Free Times (Select a date first)</label>
+          <div class="time-slots" id="timeSlots"></div>
+          <input type="hidden" id="selectedTime" aria-label="Selected chair booking time" required />
+        </div>
+
+        <p class="form-status" id="bookingStatus" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-brands fa-whatsapp"></i> Confirm Booking via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Form 2: In-House Call -->
+  <section id="home-call" class="section">
+    <div class="container">
+      <h2 class="section-title">In-House Call for Shaves</h2>
+      <p class="section-subtitle">Saves to <code>home_call_bookings</code> with its own calendar and opens WhatsApp.</p>
+
+      <form id="homeCallForm" class="form-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="hcName">Your Name</label>
+            <input type="text" id="hcName" placeholder="Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="hcContact">Contact Number</label>
+            <input type="tel" id="hcContact" placeholder="Phone or WhatsApp" required />
+          </div>
+          <div class="form-group">
+            <label for="hcLocation">Exact Location / Estate / Landmark</label>
+            <input type="text" id="hcLocation" placeholder="Estate, street, or building" required />
+          </div>
+          <div class="form-group">
+            <label for="hcService">Type of Service</label>
+            <select id="hcService" required>
+              <option value="">-- Select service --</option>
+              <option value="Home Haircut">Home Haircut</option>
+              <option value="Home Beard Trim &amp; Shave">Home Beard Trim &amp; Shave</option>
+              <option value="Full VIP Grooming at Home">Full VIP Grooming at Home</option>
+              <option value="Groom / Wedding Party Group">Groom / Wedding Party Group</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calendar-picker">
+          <div class="calendar-header">
+            <button type="button" class="cal-nav-btn" id="hcPrevMonthBtn" aria-label="Previous Month">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h3 id="hcCalendarMonthLabel">Month Year</h3>
+            <button type="button" class="cal-nav-btn" id="hcNextMonthBtn" aria-label="Next Month">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="calendar-legend">
+            <span><i class="dot dot-free"></i> Free Date</span>
+            <span><i class="dot dot-selected"></i> Selected</span>
+            <span><i class="dot dot-disabled"></i> Unavailable</span>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+            <span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-days" id="hcCalendarDays"></div>
+        </div>
+
+        <input type="hidden" id="hcDate" aria-label="Selected home call date" required />
+
+        <div class="form-group">
+          <label id="hcSlotsLabel">Free Times (Select a date first)</label>
+          <div class="time-slots" id="hcTimeSlots"></div>
+          <input type="hidden" id="hcSelectedTime" aria-label="Selected home call time" required />
+        </div>
+
+        <div class="form-group">
+          <label for="hcNotes">Additional Notes (Optional)</label>
+          <textarea id="hcNotes" rows="3" placeholder="Any special instructions..."></textarea>
+        </div>
+
+        <p class="form-status" id="homeCallStatus" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-brands fa-whatsapp"></i> Request Home Visit via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <section id="location" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Find Us</h2>
+      <p class="section-subtitle">Juja, Kiambu County, Kenya · +254 701 809 673</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>CUTS <span>&amp;</span> KICKS</strong> — Precision Grooming &amp; In-House Shaves</p>
+    </div>
+  </footer>
+
+  <a id="floatingWhatsApp" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
