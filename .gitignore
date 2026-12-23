@@ -1,2 +1,4 @@
 node_modules/
 .env
+cuts_and_kicks_dump.sql
+dup.json
