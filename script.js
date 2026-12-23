@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:3001";
+const API_BASE = "cuts-kicks-production.up.railway.app";
 const WHATSAPP_NUMBER = "254729156827";
 
 const DEFAULT_SLOTS = [
